@@ -1,3 +1,18 @@
+"""
+Module: space.py
+Type: Implementation (Data Class)
+Role: Defines mathematical spaces.
+Public API:
+    - Space: Represents a space like R^n or Hilbert Space.
+Dependencies:
+    - Internal: None
+    - External: dataclasses
+Dependent Modules:
+    - physica.context.coordinate.*
+To Implement:
+    - Space: Add topology properties.
+"""
+
 from dataclasses import dataclass
 from typing import Optional
 

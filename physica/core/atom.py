@@ -1,6 +1,25 @@
+"""
+Module: atom.py
+Type: Implementation
+Role: Defines atomic AST nodes (leaves) that have no children.
+Public API:
+    - Atom: Base class for leaf nodes.
+    - Symbol: Represents a named variable.
+    - Number: Represents a numeric constant.
+Dependencies:
+    - Internal: physica.core.expr
+    - External: typing, dataclasses
+Dependent Modules:
+    - physica.engine.*
+    - physica.recognizer.*
+To Implement:
+    - Symbol: Add metadata support (assumptions).
+    - Number: Add support for rationals/complex.
+"""
+
 from dataclasses import dataclass
 from .expr import Expr
-from typing import Set
+from typing import Set, Union
 
 @dataclass(frozen=True)
 class Atom(Expr):
@@ -30,7 +49,7 @@ class Number(Atom):
     
     Example: Number(3.14)
     """
-    value: float | int | complex
+    value: Union[float, int, complex]
 
     def structural_hash(self) -> int:
         return hash((type(self).__name__, self.value))

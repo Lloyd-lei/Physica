@@ -1,3 +1,19 @@
+"""
+Module: function.py
+Type: Implementation
+Role: Defines symbolic function calls.
+Public API:
+    - FunctionCall: Represents f(x).
+    - FunctionSymbol: Represents the symbol 'f'.
+Dependencies:
+    - Internal: physica.core.expr
+    - External: None
+Dependent Modules:
+    - physica.engine.*
+To Implement:
+    - FunctionCall: Validate argument count against function signature.
+"""
+
 from .expr import Expr
 
 class FunctionCall(Expr):

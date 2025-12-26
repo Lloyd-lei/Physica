@@ -1,3 +1,18 @@
+"""
+Module: index.py
+Type: Implementation
+Role: Defines tensor indices and covariance properties.
+Public API:
+    - Index: Represents an index like 'mu' (up/down).
+Dependencies:
+    - Internal: None
+    - External: dataclasses
+Dependent Modules:
+    - physica.semantic.tensor.contraction
+To Implement:
+    - Index: Add equality check (name + covariance).
+"""
+
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
